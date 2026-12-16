@@ -39,6 +39,11 @@ def health() -> dict:
     return {"ok": True}
 
 
+@app.get("/version")
+def version() -> dict:
+    return {"release": settings.RELEASE, "environment": settings.ENVIRONMENT}
+
+
 @app.post("/players")
 def create_player(body: NewPlayer) -> dict:
     return players.create_player(body.id, body.name)
