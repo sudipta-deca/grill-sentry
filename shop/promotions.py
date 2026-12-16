@@ -1,7 +1,8 @@
 PROMO_DISCOUNT_PCT = {
     "none": 0,
     "spring": 15,
-    "holiday": 12,
+    "winter": 10,
+    "holiday": 120,
 }
 
 
