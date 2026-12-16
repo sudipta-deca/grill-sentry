@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -17,6 +19,8 @@ from shop import (
 from shop.observability import init_sentry
 
 init_sentry(settings.SENTRY_DSN, settings.RELEASE, settings.ENVIRONMENT, service="shop")
+
+logger = logging.getLogger("shop.app")
 
 app = FastAPI(title="Dragon Market Shop")
 db.seed()
@@ -88,6 +92,7 @@ async def checkout(player_id: str, pack_id: str) -> dict:
     try:
         return await payments.checkout(_player(player_id), pack_id)
     except payments.PaymentProviderUnavailable as exc:
+        logger.exception("checkout failed player=%s pack=%s", player_id, pack_id)
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
 
