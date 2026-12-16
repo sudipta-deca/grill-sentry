@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from shop import guilds, ledger, players, purchases, settings
+from shop import guilds, ledger, players, purchases, quests, settings
 from shop.observability import init_sentry
 
 init_sentry(settings.SENTRY_DSN, settings.RELEASE, settings.ENVIRONMENT, service="shop")
@@ -50,3 +50,8 @@ def buy_bundle(player_id: str, bundle_id: str) -> dict:
         return purchases.buy_bundle(_player(player_id), bundle_id)
     except ledger.InsufficientFunds as exc:
         raise HTTPException(status_code=402, detail=str(exc)) from exc
+
+
+@app.post("/players/{player_id}/quests/{quest_id}/complete")
+async def complete_quest(player_id: str, quest_id: str) -> dict:
+    return await quests.complete_quest(_player(player_id), quest_id)
