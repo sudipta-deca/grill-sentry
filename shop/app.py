@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from shop import daily, guilds, ledger, players, purchases, quests, settings
+from shop import daily, guilds, ledger, payments, players, purchases, quests, settings
 from shop.observability import init_sentry
 
 init_sentry(settings.SENTRY_DSN, settings.RELEASE, settings.ENVIRONMENT, service="shop")
@@ -63,3 +63,11 @@ async def claim_daily(player_id: str) -> dict:
         return await daily.claim(_player(player_id))
     except daily.AlreadyClaimed as exc:
         raise HTTPException(status_code=409, detail="already claimed today") from exc
+
+
+@app.post("/players/{player_id}/checkout/{pack_id}")
+async def checkout(player_id: str, pack_id: str) -> dict:
+    try:
+        return await payments.checkout(_player(player_id), pack_id)
+    except payments.PaymentProviderUnavailable as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
