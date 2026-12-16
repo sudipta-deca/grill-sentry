@@ -5,6 +5,7 @@ from shop import (
     daily,
     db,
     guilds,
+    inventory,
     leaderboard,
     ledger,
     payments,
@@ -88,3 +89,9 @@ async def checkout(player_id: str, pack_id: str) -> dict:
 @app.get("/leaderboard")
 def get_leaderboard(limit: int = 100) -> list[dict]:
     return leaderboard.top(limit)
+
+
+@app.post("/players/{player_id}/inventory/sync")
+def sync_inventory(player_id: str, payload: dict) -> dict:
+    _player(player_id)
+    return inventory.sync(player_id, payload)
