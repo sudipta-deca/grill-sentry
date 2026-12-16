@@ -1,12 +1,24 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-from shop import daily, guilds, ledger, payments, players, purchases, quests, settings
+from shop import (
+    daily,
+    db,
+    guilds,
+    leaderboard,
+    ledger,
+    payments,
+    players,
+    purchases,
+    quests,
+    settings,
+)
 from shop.observability import init_sentry
 
 init_sentry(settings.SENTRY_DSN, settings.RELEASE, settings.ENVIRONMENT, service="shop")
 
 app = FastAPI(title="Dragon Market Shop")
+db.seed()
 
 
 class NewPlayer(BaseModel):
@@ -71,3 +83,8 @@ async def checkout(player_id: str, pack_id: str) -> dict:
         return await payments.checkout(_player(player_id), pack_id)
     except payments.PaymentProviderUnavailable as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
+
+
+@app.get("/leaderboard")
+def get_leaderboard(limit: int = 100) -> list[dict]:
+    return leaderboard.top(limit)
