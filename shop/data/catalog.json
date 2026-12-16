@@ -1,0 +1,17 @@
+{
+  "items": {
+    "egg_basic": {"name": "Basic Egg", "price": 150, "currency": "coins"},
+    "egg_fire": {"name": "Fire Egg", "price": 320, "currency": "coins"},
+    "egg_rainbow": {"name": "Rainbow Egg", "price": 12, "currency": "gems"},
+    "incubator_x1": {"name": "Incubator X1", "price": 400, "currency": "coins"},
+    "habitat_lava": {"name": "Lava Habitat", "price": 900, "currency": "coins"},
+    "speed_up_1h": {"name": "Speed Up (1h)", "price": 4, "currency": "gems"},
+    "treat_pack": {"name": "Treat Pack", "price": 80, "currency": "coins"}
+  },
+  "bundles": {
+    "fire_starter": {"name": "Fire Starter", "items": ["egg_fire", "habitat_lava"], "promo": "spring"},
+    "breeder_kit": {"name": "Breeder Kit", "items": ["egg_basic", "incubator_x1", "treat_pack"], "promo": "spring"},
+    "starter_pack": {"name": "Starter Pack", "items": ["egg_basic", "incubator_xl", "treat_pack"], "promo": "spring"},
+    "holiday_hatch": {"name": "Holiday Hatch", "items": ["egg_fire", "egg_basic", "treat_pack"], "promo": "holiday"}
+  }
+}

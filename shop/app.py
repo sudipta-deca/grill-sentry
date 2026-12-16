@@ -1,0 +1,52 @@
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+from shop import guilds, ledger, players, purchases, settings
+from shop.observability import init_sentry
+
+init_sentry(settings.SENTRY_DSN, settings.RELEASE, settings.ENVIRONMENT, service="shop")
+
+app = FastAPI(title="Dragon Market Shop")
+
+
+class NewPlayer(BaseModel):
+    id: str
+    name: str
+
+
+def _player(player_id: str) -> dict:
+    player = players.get_player(player_id)
+    if player is None:
+        raise HTTPException(status_code=404, detail="player not found")
+    return player
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"ok": True}
+
+
+@app.post("/players")
+def create_player(body: NewPlayer) -> dict:
+    return players.create_player(body.id, body.name)
+
+
+@app.get("/players/{player_id}/guild-banner")
+def guild_banner(player_id: str) -> dict:
+    return guilds.guild_banner(_player(player_id))
+
+
+@app.post("/players/{player_id}/items/{item_id}")
+def buy_item(player_id: str, item_id: str) -> dict:
+    try:
+        return purchases.buy_item(_player(player_id), item_id)
+    except ledger.InsufficientFunds as exc:
+        raise HTTPException(status_code=402, detail=str(exc)) from exc
+
+
+@app.post("/players/{player_id}/bundles/{bundle_id}")
+def buy_bundle(player_id: str, bundle_id: str) -> dict:
+    try:
+        return purchases.buy_bundle(_player(player_id), bundle_id)
+    except ledger.InsufficientFunds as exc:
+        raise HTTPException(status_code=402, detail=str(exc)) from exc
