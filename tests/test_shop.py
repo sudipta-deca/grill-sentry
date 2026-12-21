@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from shop import currency, pricing
+from shop import currency, pricing, promotions
 from shop.app import app
 
 client = TestClient(app)
@@ -33,6 +33,15 @@ def test_buy_coin_item():
 def test_buy_spring_bundle():
     body = client.post("/players/p3/bundles/fire_starter").json()
     assert body["charged_minor"] == (32_000 + 90_000) * 85 // 100
+
+
+def test_buy_holiday_bundle():
+    body = client.post("/players/p3/bundles/holiday_hatch").json()
+    assert body["charged_minor"] == (32_000 + 15_000 + 8_000) * 88 // 100
+
+
+def test_promo_discounts_within_range():
+    assert all(0 <= pct <= 100 for pct in promotions.PROMO_DISCOUNT_PCT.values())
 
 
 def test_unknown_player_is_404():
