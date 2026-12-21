@@ -11,7 +11,7 @@
   "bundles": {
     "fire_starter": {"name": "Fire Starter", "items": ["egg_fire", "habitat_lava"], "promo": "spring"},
     "breeder_kit": {"name": "Breeder Kit", "items": ["egg_basic", "incubator_x1", "treat_pack"], "promo": "spring"},
-    "starter_pack": {"name": "Starter Pack", "items": ["egg_basic", "incubator_xl", "treat_pack"], "promo": "spring"},
+    "starter_pack": {"name": "Starter Pack", "items": ["egg_basic", "incubator_x1", "treat_pack"], "promo": "spring"},
     "holiday_hatch": {"name": "Holiday Hatch", "items": ["egg_fire", "egg_basic", "treat_pack"], "promo": "holiday"},
     "frost_bundle": {"name": "Frost Bundle", "items": ["egg_basic", "habitat_lava"], "promo": "winter"}
   }

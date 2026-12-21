@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 
-from shop import currency, pricing
+from shop import catalog, currency, pricing
 from shop.app import app
 
 client = TestClient(app)
@@ -33,6 +33,18 @@ def test_buy_coin_item():
 def test_buy_spring_bundle():
     body = client.post("/players/p3/bundles/fire_starter").json()
     assert body["charged_minor"] == (32_000 + 90_000) * 85 // 100
+
+
+def test_buy_starter_pack():
+    body = client.post("/players/p3/bundles/starter_pack").json()
+    assert body["charged_minor"] == (15_000 + 40_000 + 8_000) * 85 // 100
+
+
+def test_bundle_items_exist_in_catalog():
+    data = catalog._load()
+    for bundle_id, bundle in data["bundles"].items():
+        missing = [i for i in bundle["items"] if i not in data["items"]]
+        assert not missing, f"bundle {bundle_id} references unknown items {missing}"
 
 
 def test_unknown_player_is_404():
