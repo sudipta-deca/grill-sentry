@@ -12,4 +12,6 @@ def banner_for(guild_id: str) -> dict:
 
 def guild_banner(player: dict) -> dict:
     guild = player["guild"]
+    if guild is None:
+        return {"guild": None, "banner": DEFAULT_BANNER}
     return {"guild": guild["name"], "banner": banner_for(guild["id"])}

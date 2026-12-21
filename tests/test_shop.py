@@ -16,6 +16,15 @@ def test_guild_banner_for_guild_member():
     assert body["banner"]["emblem"] == "flame"
 
 
+def test_guild_banner_for_player_without_guild():
+    client.post("/players", json={"id": "solo1", "name": "Solo"})
+    resp = client.get("/players/solo1/guild-banner")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["guild"] is None
+    assert body["banner"]["emblem"] == "egg"
+
+
 def test_coins_to_minor():
     assert currency.to_minor(150, "coins") == 15_000
 
