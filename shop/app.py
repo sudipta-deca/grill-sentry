@@ -17,7 +17,7 @@ from shop import (
     settings,
 )
 from shop.observability import init_sentry
-from shop.routes import social
+from shop.routes import ops, social
 
 init_sentry(settings.SENTRY_DSN, settings.RELEASE, settings.ENVIRONMENT, service="shop")
 
@@ -26,6 +26,7 @@ logger = logging.getLogger("shop.app")
 app = FastAPI(title="Dragon Market Shop")
 db.seed()
 app.include_router(social.router)
+app.include_router(ops.router)
 
 
 class NewPlayer(BaseModel):
