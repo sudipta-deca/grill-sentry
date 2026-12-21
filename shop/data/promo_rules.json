@@ -1,0 +1,5 @@
+{
+  "veteran": "eligible = player['level'] >= 10",
+  "big_spender": "eligible = player['coins'] > 5000",
+  "guildless": "eligible = player.guild is None"
+}
