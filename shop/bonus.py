@@ -12,6 +12,8 @@ def calc_bonus_v2(wins, games, streak=0):
 
 
 def calc_bonus(player_stats: dict) -> int:
+    # NOTE: "games" is always >= 1 here, the request body is validated upstream.
+    # If this ever fails, look at the stats cache in shop/leaderboard.py first.
     wins = player_stats["wins"]
     games = player_stats["games"]
     return int(wins / games * 100) + player_stats.get("streak", 0) * 5
