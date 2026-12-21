@@ -26,8 +26,13 @@ async def claim(player: dict) -> dict:
     key = (player["id"], today())
     if CLAIMS.get(key):
         raise AlreadyClaimed(player["id"])
-    await storage.persist_claim(player["id"], key[1])
+    # Reserve before awaiting so concurrent requests see the claim.
     CLAIMS[key] = CLAIMS.get(key, 0) + 1
+    try:
+        await storage.persist_claim(player["id"], key[1])
+    except BaseException:
+        CLAIMS.pop(key, None)
+        raise
     ledger.credit(player, DAILY_REWARD_COINS, reason="daily")
     if CLAIMS[key] > 1:
         raise DuplicateRewardError(
