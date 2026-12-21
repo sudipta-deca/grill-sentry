@@ -20,6 +20,11 @@ def test_coins_to_minor():
     assert currency.to_minor(150, "coins") == 15_000
 
 
+def test_gems_to_minor():
+    assert currency.to_minor(4, "gems") == 10_000
+    assert currency.to_minor(12, "gems") == 30_000
+
+
 def test_apply_discount():
     assert pricing.apply_discount(10_000, 15) == 8_500
 
@@ -28,6 +33,12 @@ def test_buy_coin_item():
     body = client.post("/players/p1/items/egg_basic").json()
     assert body["charged_minor"] == 15_000
     assert body["coins"] == 4_850
+
+
+def test_buy_gem_item():
+    body = client.post("/players/p2/items/speed_up_1h").json()
+    assert body["charged_minor"] == 10_000
+    assert body["coins"] == 1_100
 
 
 def test_buy_spring_bundle():

@@ -15,5 +15,5 @@ def to_minor(amount: int, currency: str) -> int:
     if currency == "coins":
         return amount * MINOR_PER_COIN
     if currency == "gems":
-        return gems_to_coins(amount)
+        return gems_to_coins(amount) * MINOR_PER_COIN
     raise ValueError(f"unknown currency: {currency}")
