@@ -1,7 +1,8 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 
-from shop import bonus, gifts, mailer, players, promo_rules, receipts, reports, stats, streaks
+from shop import bonus, gifts, mailer, players, promo_rules, receipts, reports, streaks
+from shop.analytics import player_stats
 from shop.legacy import events_feed, mail_digest, season_calendar
 
 router = APIRouter()
@@ -66,7 +67,7 @@ def daily_report(body: ReportBody) -> dict:
 
 @router.get("/stats/countries")
 def countries() -> dict:
-    return stats.players_by_country()
+    return player_stats.players_by_country()
 
 
 @router.get("/players/{player_id}/promos")
