@@ -104,4 +104,10 @@ def get_leaderboard(limit: int = 100) -> list[dict]:
 @app.post("/players/{player_id}/inventory/sync")
 def sync_inventory(player_id: str, payload: dict) -> dict:
     _player(player_id)
-    return inventory.sync(player_id, payload)
+    try:
+        return inventory.sync(player_id, payload)
+    except ValueError as exc:
+        logger.warning(
+            "rejected inventory sync player=%s keys=%s: %s", player_id, sorted(payload), exc
+        )
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
